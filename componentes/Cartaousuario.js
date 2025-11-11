@@ -1,39 +1,25 @@
 import React from "react";
-import { View, Text, Image,StyleSheet} from "react-native";
-
-import Fotos from "../img/Fotos";
-
+import { View, Text, Image, StyleSheet } from "react-native";
 
 export default function CartaoUsuario({ nome, descricao, img }) {
-   return (
-       <View style={estilos.cartao}>
-           <Image source={Fotos[img]} style={estilos.foto} />
-           <Text style={estilos.nome}>{nome}</Text>
-           <Text style={estilos.descricao}>{descricao}</Text>
-       </View>
-   );
+  const source =
+    typeof img === "number" ? img : img && img.uri ? img : img ? { uri: String(img) } : null;
+
+  return (
+    <View style={styles.card}>
+      {source && <Image source={source} style={styles.avatar} />}
+      <View style={styles.info}>
+        <Text style={styles.nome}>{nome}</Text>
+        <Text style={styles.desc}>{descricao}</Text>
+      </View>
+    </View>
+  );
 }
 
-
-const estilos =StyleSheet.create({
-
-
-   cartao: {
-       backgroundColor: '#e1f7f7',
-       padding: 16,
-       marginTop: 15,
-       borderRadius: 10,
-       alignItems: 'center',
-       shadowColor: '#000',
-       shadowOpacity: 0.1,
-       shadowOffset: { width: 0, height: 2 },
-       shadowRadius: 5,
-       elevation: 5,
-   },
-   foto: { width: 80, height: 80, borderRadius: 40, marginBottom: 10 },
-   nome: { fontSize: 18, fontWeight: 'bold' },
-   descricao: { fontSize: 14, color: '#555', textAlign: 'center' },
-
-
+const styles = StyleSheet.create({
+  card: { flexDirection: "row", padding: 10, alignItems: "center" },
+  avatar: { width: 56, height: 56, borderRadius: 28, marginRight: 12 },
+  info: {},
+  nome: { fontWeight: "700" },
+  desc: { color: "#666" },
 });
-
