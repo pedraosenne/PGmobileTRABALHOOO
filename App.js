@@ -5,7 +5,6 @@ import Saudacao from "./componentes/Saudacao";
 import FotoPerfil from "./componentes/FotoPerfil";
 import CartaoUsuario from "./componentes/CartaoUsuario";
 
-
 export default function App() {
   return (
     <ScrollView>
@@ -16,7 +15,7 @@ export default function App() {
       <CartaoUsuario
         nome="gabriel"
         descricao="Programador Mobile"
-        img={require("./assets/perfil00.png")}
+        img={require("./assets/perfil00.jpg")}
       />
 
       <CartaoUsuario
@@ -28,7 +27,7 @@ export default function App() {
       <CartaoUsuario
         nome="Guilherme"
         descricao="Programador Mobile"
-        img={require("./assets/perfil02.png")}
+        img={require("./assets/perfil02.jpg")}
       />
        <CartaoUsuario
         nome="nicolas"

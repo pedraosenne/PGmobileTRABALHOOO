@@ -4,10 +4,10 @@ import React from "react";
 import { Text } from 'react-native';
 
 
-export default function Saudacao({nome}){
+export default function Saudacao({Pedro}){
    return(
        <Text style={{fontSize:18, marginBottom:5}}>
-           Ola {nome}
+           Ola {Pedro}
        </Text>
    )
 }
